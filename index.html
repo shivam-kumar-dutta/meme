@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>25 दिन में marks double</title>
+<meta name="claude:search" content="A one-tap Hindi meme page saying 25 दिन में marks double. Tap the button to reveal the meme with confetti and a marks meter that doubles. A funny surprise link to send a friend before an exam.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* one centred card: tap first, then the meme */
+:root{--bg:#16124a;--fg:#fff;--hi:#ffe23d;--pop:#ff3d7f;--ink:#16124a;color-scheme:dark}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding-block:24px;padding-left:16px;padding-right:16px}
+p{margin:0;font-size:1.3rem}
+button{font:800 1.5rem 'Baloo 2',system-ui,sans-serif;background:var(--hi);color:var(--ink);border:0;border-radius:14px;padding:14px 28px;box-shadow:0 6px 0 var(--pop);cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+h1{margin:0;font-size:clamp(3rem,15vw,6rem);line-height:1.15;font-weight:800}
+h1 b{display:block;color:var(--hi);text-shadow:5px 5px 0 var(--pop)}
+#meme{display:flex;flex-direction:column;align-items:center;gap:18px;animation:in .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes in{from{transform:scale(.3) rotate(-12deg)}}
+.bar{width:min(320px,80vw);height:26px;border:3px solid var(--fg);border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:var(--pop);animation:dbl 1.6s .4s forwards}
+@keyframes dbl{to{width:80%}}
+.c{position:fixed;top:-20px;width:9px;height:15px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.c{display:none}}
+</style>
+<main>
+  <section id="start">
+    <p style="margin-bottom:22px;color:var(--hi)">📌 Important link for you<br>from <strong>Shivam Kumar Dutta</strong></p>
+    <p>Exam आ रहा है? Tension हो रही है?</p>
+    <p style="margin-bottom:22px">एक secret formula है… 🤫</p>
+    <button id="go">यहाँ click करो</button>
+  </section>
+  <section id="meme" hidden>
+    <h1>25 दिन में<b>marks double</b></h1>
+    <div class="bar"><i></i></div>
+    <p>40 ➜ 80 😎</p>
+    <p>Guarantee: सिर्फ़ vibes की 😂<br>पढ़ना फिर भी पड़ेगा!</p>
+    <p>All the best, भाई! 🔥<br>— Shivam Kumar Dutta</p>
+  </section>
+</main>
+<script>
+document.getElementById('go').onclick=function(){
+  document.getElementById('start').hidden=true;
+  document.getElementById('meme').hidden=false;
+  var colors=['#ffe23d','#ff3d7f','#3de0ff','#fff'];
+  for(var i=0;i<80;i++){
+    var c=document.createElement('span');
+    c.className='c';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[i%4];
+    c.style.animationDuration=2+Math.random()*2+'s';
+    document.body.appendChild(c);
+    setTimeout(function(e){e.remove()},4200,c);
+  }
+};
+</script>
